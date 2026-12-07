@@ -18,11 +18,18 @@ npm run dev      # local dev server
 npm run build    # type-check and build to dist/
 ```
 
-Regenerate the CV PDFs after changing content (needs Python with Playwright and Google Chrome):
+Regenerate the CV PDFs after changing content. One-time setup:
+
+```bash
+pip install playwright pypdf
+python -m playwright install chromium
+```
+
+Then:
 
 ```bash
 npm run build
-python3 scripts/make-cv.py
+python scripts/make-cv.py   # fails if any CV isn't exactly 2 pages
 ```
 
 ## Deploy
