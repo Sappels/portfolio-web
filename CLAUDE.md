@@ -24,7 +24,8 @@ Personal portfolio + CV for Viktor Andersson, Gothenburg, Sweden. He is job hunt
 - `scripts/make-cv.py` builds four A4 PDFs into `public/cv/`: `Viktor_Andersson_CV_{Frontend,IT}_{SV,EN}.pdf`, and fails if any isn't exactly 2 pages. Run `npm run build` first; commit the regenerated PDFs.
 - **Every CV must stay at exactly 2 pages.** If something spills, cut words – never shrink fonts below current sizes or tighten margins.
 - Project screenshots: `scripts/screenshots.py` captures the landing pages (1440×900, saved as 960px WebP) into `public/projects/`; a project's `image` field in `content.ts` points to one. Shown only on the Projekt page, not the compact rows on the start page. Look at every capture before committing.
-- The site offers only the Frontend CV for download (in the current language). The IT CV is for Viktor to attach to IT applications.
+- **IT version of the site** at `/it/` (the link Viktor sends with IT applications). Same app; `it/index.html` exists only so link previews get the IT title/description – keep its head in step with `content.ts` (`it.meta`), and `index.html` with `meta`. The IT version swaps only the start page headline/intro/CTA/closing question, leads with the "verkligheten" pillar and with IT skills on Erfarenhet, says "IT- eller frontendroll" on Om mig, and serves the IT CV. Quiet switch links (start page + footer, `switcher` in `content.ts`) go between versions; no toggle in the header. Old `?it` links redirect to `/it/`; the choice is remembered per browser tab.
+- The Frontend version offers the Frontend CV for download and the IT version offers the IT CV (in the current language). Viktor also attaches the IT CV to IT applications.
 
 ## Deploy
 Cloudflare Pages, connected to `Sappels/portfolio-web`. Build `npm run build`, output `dist`, env `NODE_VERSION=22`, framework preset None. Every push to `main` deploys. Live at https://portfolio-web-6ln.pages.dev/ (custom domain coming).

@@ -91,6 +91,17 @@ export type Content = {
     linksHeading: string
   }
   footer: string
+  /** The IT-focused version of the site (opened with ?it). Only these parts change. */
+  it: {
+    meta: { title: string; description: string }
+    home: { title: string; intro: string; primaryCta: string; contactNudge: string }
+    seeking: string
+  }
+  /** Quiet links between the two versions: start page and footer. */
+  switcher: {
+    toIt: { lead: string; link: string }
+    toFrontend: { lead: string; link: string }
+  }
 }
 
 const links = {
@@ -379,6 +390,24 @@ export const content: Record<Lang, Content> = {
       linksHeading: 'Hitta mig här',
     },
     footer: 'Designad och byggd av Viktor Andersson i Göteborg. Källkoden finns på GitHub.',
+    it: {
+      meta: {
+        title: 'Viktor Andersson – IT-specialist i Göteborg',
+        description: 'IT-specialist med erfarenhet av support och drift sedan 2015, och utbildad utvecklare.',
+      },
+      home: {
+        title: 'IT-specialist sedan 2015, med utvecklarbakgrund',
+        intro:
+          'Jag heter Viktor och har erfarenhet av IT-support och drift sedan 2015, bland annat på Chalmers, Volvo, SKF, Göteborgs Stad och Västra Götalandsregionen. Jag har hanterat konton, behörigheter och licenser i Active Directory, Entra ID, Intune och Microsoft 365, och haft huvudansvaret för IT:n på en kommuns skolor. Dessutom är jag utbildad utvecklare, så jag förstår hur systemen hänger ihop.',
+        primaryCta: 'Se min erfarenhet',
+        contactNudge: 'Söker ni någon som håller IT:n igång och förstår både användarna och systemen?',
+      },
+      seeking: 'IT- eller frontendroll',
+    },
+    switcher: {
+      toIt: { lead: 'Söker ni en IT-specialist?', link: 'Se min IT-profil' },
+      toFrontend: { lead: 'Mer intresserade av utveckling?', link: 'Se min profil som frontendutvecklare' },
+    },
   },
 
   en: {
@@ -632,6 +661,24 @@ export const content: Record<Lang, Content> = {
       linksHeading: 'Find me here',
     },
     footer: 'Designed and built by Viktor Andersson in Gothenburg. Source code on GitHub.',
+    it: {
+      meta: {
+        title: 'Viktor Andersson – IT specialist in Gothenburg',
+        description: 'IT specialist with support and operations experience since 2015, and a trained developer.',
+      },
+      home: {
+        title: 'IT specialist since 2015, with a developer background',
+        intro:
+          "I'm Viktor, an IT specialist with experience in support and operations since 2015, at places like Chalmers, Volvo, SKF, the City of Gothenburg and Västra Götaland Region. I've managed accounts, permissions and licenses in Active Directory, Entra ID, Intune and Microsoft 365, and had the main responsibility for IT across a municipality's schools. I'm also a trained developer, so I understand how the systems fit together.",
+        primaryCta: 'See my experience',
+        contactNudge: 'Looking for someone who keeps IT running and understands both the users and the systems?',
+      },
+      seeking: 'An IT or frontend role',
+    },
+    switcher: {
+      toIt: { lead: 'Looking for an IT specialist?', link: 'See my IT profile' },
+      toFrontend: { lead: 'More interested in development?', link: 'See my frontend developer profile' },
+    },
   },
 }
 

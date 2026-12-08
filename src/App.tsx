@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { content, externalLinks, type Job, type Lang, type Project } from './content'
 
 type Route = 'home' | 'projects' | 'experience' | 'about' | 'contact'
@@ -19,8 +19,41 @@ function readLang(): Lang {
   return 'sv'
 }
 
-function cvHref(lang: Lang) {
-  return `cv/Viktor_Andersson_CV_Frontend_${lang.toUpperCase()}.pdf`
+/**
+ * Which version of the site is shown. The IT version lives at /it/ (the link Viktor
+ * sends with IT applications); it/index.html has its own title and link-preview tags.
+ * Old ?it links still work and move to /it/. The choice is also remembered for the
+ * browser tab, in case someone lands on / again during the same visit.
+ */
+type Focus = 'frontend' | 'it'
+
+/** Site root, from either / or /it/, so files like cv/… resolve on both pages. */
+const siteRoot = window.location.pathname.replace(/[^/]*$/, '').replace(/it\/$/, '')
+const onItPage = /\/it\/?(index\.html)?$/.test(window.location.pathname)
+
+function asset(path: string) {
+  return siteRoot + path
+}
+
+function readFocus(): Focus {
+  if (onItPage) return 'it'
+  if (new URLSearchParams(window.location.search).has('it')) return 'it'
+  try {
+    if (sessionStorage.getItem('focus') === 'it') return 'it'
+  } catch {
+    /* storage unavailable */
+  }
+  return 'frontend'
+}
+
+const FocusContext = createContext<{ focus: Focus; switchFocus: (f: Focus) => void }>({
+  focus: 'frontend',
+  switchFocus: () => {},
+})
+
+function cvHref(lang: Lang, focus: Focus) {
+  const kind = focus === 'it' ? 'IT' : 'Frontend'
+  return asset(`cv/Viktor_Andersson_CV_${kind}_${lang.toUpperCase()}.pdf`)
 }
 
 function href(route: Route) {
@@ -32,7 +65,28 @@ export default function App() {
   const [route, setRoute] = useState<Route>(readRoute)
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [focus, setFocus] = useState<Focus>(readFocus)
   const t = content[lang]
+  const meta = focus === 'it' ? t.it.meta : t.meta
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('focus', focus)
+    } catch {
+      /* storage unavailable */
+    }
+    // Keep the address honest, so a copied link (and its preview) shows the same version.
+    const path = focus === 'it' ? siteRoot + 'it/' : siteRoot
+    if (window.location.pathname !== path || window.location.search) {
+      window.history.replaceState(null, '', path + window.location.hash)
+    }
+  }, [focus])
+
+  function switchFocus(next: Focus) {
+    setFocus(next)
+    if (route !== 'home') window.location.hash = '#home' // hashchange handler scrolls to top
+    else window.scrollTo(0, 0)
+  }
 
   useEffect(() => {
     const onHash = () => {
@@ -48,14 +102,14 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     const page = route === 'home' ? '' : `${t.nav[route]} – `
-    document.title = page + t.meta.title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
+    document.title = page + meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description)
     try {
       localStorage.setItem('lang', lang)
     } catch {
       /* storage unavailable */
     }
-  }, [lang, route, t])
+  }, [lang, route, t, meta])
 
   function toggleTheme() {
     const next = !dark
@@ -70,7 +124,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <FocusContext.Provider value={{ focus, switchFocus }}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>
         {t.ui.skip}
       </a>
@@ -130,7 +184,10 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <p>{t.footer}</p>
+          <div>
+            <p>{t.footer}</p>
+            <SwitchLink lang={lang} short />
+          </div>
           <ul className="footer-links">
             {externalLinks.map((l) => (
               <li key={l.href}>
@@ -142,7 +199,31 @@ export default function App() {
           </ul>
         </div>
       </footer>
-    </>
+    </FocusContext.Provider>
+  )
+}
+
+/** Quiet link to the other version of the site (frontend ⇄ IT). */
+function SwitchLink({ lang, short }: { lang: Lang; short?: boolean }) {
+  const { focus, switchFocus } = useContext(FocusContext)
+  const target: Focus = focus === 'it' ? 'frontend' : 'it'
+  const s = content[lang].switcher
+  const text = target === 'it' ? s.toIt : s.toFrontend
+  return (
+    <p className="switch-link">
+      {!short && <>{text.lead} </>}
+      <a
+        className="text-link"
+        href={target === 'it' ? siteRoot + 'it/#home' : siteRoot + '#home'}
+        onClick={(e) => {
+          e.preventDefault()
+          switchFocus(target)
+        }}
+      >
+        {text.link}
+        <span aria-hidden="true">{' →'}</span>
+      </a>
+    </p>
   )
 }
 
@@ -150,6 +231,11 @@ export default function App() {
 
 function Home({ lang }: { lang: Lang }) {
   const t = content[lang]
+  const { focus } = useContext(FocusContext)
+  const it = focus === 'it'
+  const home = it ? { ...t.home, ...t.it.home } : t.home
+  // IT version leads with "Jag vet hur det funkar i verkligheten".
+  const pillars = it ? [t.home.pillars[1], t.home.pillars[0], t.home.pillars[2]] : t.home.pillars
   return (
     <>
       <section className="hero wrap">
@@ -160,16 +246,17 @@ function Home({ lang }: { lang: Lang }) {
             {t.home.status}
           </span>
         </p>
-        <h1>{t.home.title}</h1>
-        <p className="lede">{t.home.intro}</p>
+        <h1>{home.title}</h1>
+        <p className="lede">{home.intro}</p>
         <div className="actions">
-          <a className="button button-primary" href="#projects">
-            {t.home.primaryCta}
+          <a className="button button-primary" href={it ? '#experience' : '#projects'}>
+            {home.primaryCta}
           </a>
-          <a className="button" href={cvHref(lang)} target="_blank" rel="noreferrer">
+          <a className="button" href={cvHref(lang, focus)} target="_blank" rel="noreferrer">
             {t.ui.downloadCv}
           </a>
         </div>
+        <SwitchLink lang={lang} />
         <Path lang={lang} />
       </section>
 
@@ -178,7 +265,7 @@ function Home({ lang }: { lang: Lang }) {
           {t.home.pillarsHeading}
         </h2>
         <div className="pillars">
-          {t.home.pillars.map((p) => (
+          {pillars.map((p) => (
             <div key={p.title} className="pillar">
               <h3>{p.title}</h3>
               <p>{p.text}</p>
@@ -204,7 +291,7 @@ function Home({ lang }: { lang: Lang }) {
       </section>
 
       <section className="wrap section nudge">
-        <p>{t.home.contactNudge}</p>
+        <p>{home.contactNudge}</p>
         <a className="button button-primary" href="#contact">
           {t.home.contactCta}
         </a>
@@ -261,7 +348,7 @@ function ProjectRow({ project, lang, compact }: { project: Project; lang: Lang; 
       {shot && (
         // Mouse shortcut only: the text link above is the accessible way to the site.
         <a className="project-shot" href={project.link?.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-          <img src={shot} alt="" width={960} height={600} loading="lazy" decoding="async" />
+          <img src={asset(shot)} alt="" width={960} height={600} loading="lazy" decoding="async" />
         </a>
       )}
       <div className="project-head">
@@ -354,16 +441,20 @@ function JobList({ jobs }: { jobs: Job[] }) {
 function Experience({ lang }: { lang: Lang }) {
   const t = content[lang].experience
   const ui = content[lang].ui
+  const { focus } = useContext(FocusContext)
+  // IT version leads with the IT skills, like the IT CV ("IT och drift" / "IT and operations").
+  const isItGroup = (g: string) => g.startsWith('IT')
+  const skills = focus === 'it' ? [...t.skills.filter((s) => isItGroup(s.group)), ...t.skills.filter((s) => !isItGroup(s.group))] : t.skills
   return (
     <div className="wrap page">
       <header className="page-head">
         <h1>{t.title}</h1>
         <p className="lede">{t.intro}</p>
         <div className="actions">
-          <a className="button button-primary" href={cvHref(lang)} target="_blank" rel="noreferrer">
+          <a className="button button-primary" href={cvHref(lang, focus)} target="_blank" rel="noreferrer">
             {ui.downloadCv}
           </a>
-          <a className="button" href={cvHref(lang === 'sv' ? 'en' : 'sv')} target="_blank" rel="noreferrer" lang={lang === 'sv' ? 'en' : 'sv'}>
+          <a className="button" href={cvHref(lang === 'sv' ? 'en' : 'sv', focus)} target="_blank" rel="noreferrer" lang={lang === 'sv' ? 'en' : 'sv'}>
             {ui.cvOther}
           </a>
         </div>
@@ -404,7 +495,7 @@ function Experience({ lang }: { lang: Lang }) {
           {t.skillsHeading}
         </h2>
         <dl className="skills">
-          {t.skills.map((s) => (
+          {skills.map((s) => (
             <div key={s.group}>
               <dt>{s.group}</dt>
               <dd>{s.items}</dd>
@@ -418,6 +509,9 @@ function Experience({ lang }: { lang: Lang }) {
 
 function About({ lang }: { lang: Lang }) {
   const t = content[lang].about
+  const { focus } = useContext(FocusContext)
+  // facts[1] is "Söker" / "Looking for"
+  const facts = focus === 'it' ? t.facts.map((f, i) => (i === 1 ? { ...f, value: content[lang].it.seeking } : f)) : t.facts
   return (
     <div className="wrap page about">
       <header className="page-head">
@@ -430,7 +524,7 @@ function About({ lang }: { lang: Lang }) {
           ))}
         </div>
         <dl className="facts">
-          {t.facts.map((f) => (
+          {facts.map((f) => (
             <div key={f.label}>
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>

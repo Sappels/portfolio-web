@@ -865,3 +865,14 @@ main:focus {
     gap: 1.75rem;
   }
 }
+
+/* ---------- Link between the frontend and IT versions ---------- */
+
+.switch-link {
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.site-footer .switch-link {
+  margin-top: 0.5rem;
+}
