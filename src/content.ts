@@ -298,7 +298,7 @@ export const content: Record<Lang, Content> = {
           org: 'RISE Research Institutes of Sweden',
           title: 'Gästforskare (praktik inom FoU)',
           points: [
-            { text: 'Var med och utvecklade en prototyp till ett verktyg för att skapa VR-upplevelser utan att koda, med Unity, OpenVR och Parse som backend' },
+            { text: 'Programmerade tillsammans med min handledare en prototyp till ett verktyg som låter användare skapa berättelser i VR utan att behöva koda (Unity, OpenVR, Parse)' },
           ],
         },
         {
@@ -572,7 +572,7 @@ export const content: Record<Lang, Content> = {
           years: '2022–2023',
           org: 'RISE Research Institutes of Sweden',
           title: 'Guest Researcher (R&D internship)',
-          points: [{ text: 'Helped develop a prototype tool for creating VR experiences without code, using Unity, OpenVR and a Parse backend' }],
+          points: [{ text: 'Developed a prototype tool with my supervisor, letting users create stories in VR without having to code (Unity, OpenVR, Parse)' }],
         },
         {
           years: '2020–2023',
