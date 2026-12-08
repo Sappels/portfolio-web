@@ -710,8 +710,26 @@ main:focus {
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 17rem;
-  gap: clamp(2rem, 5vw, 5rem);
+  /* Text on the left; photo above the facts on the right. */
+  grid-template-areas:
+    'prose photo'
+    'prose facts';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 1.75rem;
   align-items: start;
+}
+.about-grid .prose { grid-area: prose; }
+.about-grid .facts { grid-area: facts; }
+.about-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
 }
 .prose p {
   max-width: var(--measure);
@@ -737,8 +755,15 @@ main:focus {
   font-weight: 650;
 }
 @media (max-width: 860px) {
+  /* One column: photo first (smaller), then the text, then the facts. */
   .about-grid {
     grid-template-columns: 1fr;
+    grid-template-areas: 'photo' 'prose' 'facts';
+    grid-template-rows: auto;
+    row-gap: 2rem;
+  }
+  .about-photo {
+    width: min(11rem, 50%);
   }
 }
 

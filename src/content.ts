@@ -65,6 +65,11 @@ export type Content = {
     sideIntro: string
     side: SideProject[]
     sideNote: string
+    gamesHeading: string
+    gamesIntro: string
+    games: { lead: string; text: string }[]
+    jams: { lead: string; items: string[] }
+    gamesLink: string
   }
   experience: {
     title: string
@@ -73,9 +78,6 @@ export type Content = {
     jobs: Job[]
     educationHeading: string
     education: Job[]
-    gamesHeading: string
-    games: { lead: string; text: string }[]
-    jams: { lead: string; items: string[] }
     skillsHeading: string
     skills: { group: string; items: string }[]
   }
@@ -120,6 +122,7 @@ export const externalLinks = [
   { label: 'GitHub', href: links.github },
   { label: 'itch.io', href: links.itch },
 ]
+export const itchUrl = links.itch
 
 const fireflyStack = ['React', 'JavaScript', 'Vite', 'Wagmi', 'Viem', 'RainbowKit', 'React Query', 'Vercel', 'Neon PostgreSQL', 'Solidity']
 const basketsStack = ['HTML', 'CSS', 'JavaScript', 'Vercel']
@@ -246,6 +249,15 @@ export const content: Record<Lang, Content> = {
         },
       ],
       sideNote: 'Tre av dem är kopplade till CrazyGames SDK för händelser och molnsparning, med lokal lagring som reserv.',
+      gamesHeading: 'Spelprojekt',
+      gamesIntro: 'Både under och efter utbildningen på Yrgo, i team och på egen hand.',
+      games: [
+        { lead: 'Ratribution', text: 'Projektledare och programmerare i ett studentprojekt på sju veckor, Yrgo' },
+        { lead: 'Velocimom', text: 'Programmerare i ett studentprojekt på sju veckor, Yrgo' },
+        { lead: 'Bean Boi', text: 'Soloprojekt som blev mitt examensarbete. Byggde även en fullt fungerande Android-version.' },
+      ],
+      jams: { lead: 'Game jams', items: jamItemsSv },
+      gamesLink: 'Spelen finns på itch.io',
     },
     experience: {
       title: 'Erfarenhet',
@@ -348,13 +360,6 @@ export const content: Record<Lang, Content> = {
           points: [],
         },
       ],
-      gamesHeading: 'Spelprojekt',
-      games: [
-        { lead: 'Ratribution', text: 'Projektledare och programmerare i ett studentprojekt på sju veckor, Yrgo' },
-        { lead: 'Velocimom', text: 'Programmerare i ett studentprojekt på sju veckor, Yrgo' },
-        { lead: 'Bean Boi', text: 'Soloprojekt som blev mitt examensarbete. Byggde även en fullt fungerande Android-version.' },
-      ],
-      jams: { lead: 'Game jams', items: jamItemsSv },
       skillsHeading: 'Kompetenser',
       skills: [
         { group: 'Frontend', items: 'TypeScript, JavaScript, React, HTML, CSS, Vite, Canvas 2D, Phaser' },
@@ -516,6 +521,18 @@ export const content: Record<Lang, Content> = {
         },
       ],
       sideNote: 'Three of them integrate the CrazyGames SDK for events and cloud saves, with local storage as a fallback.',
+      gamesHeading: 'Game projects',
+      gamesIntro: 'Both during and after my studies at Yrgo, in teams and on my own.',
+      games: [
+        { lead: 'Ratribution', text: 'Project lead and programmer on a seven-week student project, Yrgo' },
+        { lead: 'Velocimom', text: 'Programmer on a seven-week student project, Yrgo' },
+        { lead: 'Bean Boi', text: 'Solo project that became my graduation project. Also built a fully working Android version.' },
+      ],
+      jams: {
+        lead: 'Game jams',
+        items: jamItemsSv.map((s) => s.replace('Tidernas Göteborg 2023', 'Gothenburg Through the Ages 2023')),
+      },
+      gamesLink: 'The games are on itch.io',
     },
     experience: {
       title: 'Experience',
@@ -616,16 +633,6 @@ export const content: Record<Lang, Content> = {
           points: [],
         },
       ],
-      gamesHeading: 'Game projects',
-      games: [
-        { lead: 'Ratribution', text: 'Project lead and programmer on a seven-week student project, Yrgo' },
-        { lead: 'Velocimom', text: 'Programmer on a seven-week student project, Yrgo' },
-        { lead: 'Bean Boi', text: 'Solo project that became my graduation project. Also built a fully working Android version.' },
-      ],
-      jams: {
-        lead: 'Game jams',
-        items: jamItemsSv.map((s) => s.replace('Tidernas Göteborg 2023', 'Gothenburg Through the Ages 2023')),
-      },
       skillsHeading: 'Skills',
       skills: [
         { group: 'Frontend', items: 'TypeScript, JavaScript, React, HTML, CSS, Vite, Canvas 2D, Phaser' },

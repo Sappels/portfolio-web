@@ -1,5 +1,5 @@
 import { createContext, Fragment, useContext, useEffect, useState } from 'react'
-import { content, externalLinks, type Job, type Lang, type Project } from './content'
+import { content, externalLinks, itchUrl, type Job, type Lang, type Project } from './content'
 
 type Route = 'home' | 'projects' | 'experience' | 'about' | 'contact'
 const routes: Route[] = ['home', 'projects', 'experience', 'about', 'contact']
@@ -413,6 +413,29 @@ function Projects({ lang }: { lang: Lang }) {
         </ul>
         <p className="note">{t.sideNote}</p>
       </section>
+
+      <section className="section" aria-labelledby="games-h">
+        <h2 id="games-h" className="section-title">
+          {t.gamesHeading}
+        </h2>
+        <p className="section-intro">{t.gamesIntro}</p>
+        <ul className="plain-list">
+          {t.games.map((g) => (
+            <li key={g.lead}>
+              <strong>{g.lead}</strong> {g.text}
+            </li>
+          ))}
+          <li>
+            <strong>{t.jams.lead}</strong> {t.jams.items.join('; ')}
+          </li>
+        </ul>
+        <p className="note">
+          <a className="text-link" href={itchUrl} target="_blank" rel="noreferrer">
+            {t.gamesLink}
+            <span aria-hidden="true">{'\u00a0→'}</span>
+          </a>
+        </p>
+      </section>
     </div>
   )
 }
@@ -482,22 +505,6 @@ function Experience({ lang }: { lang: Lang }) {
         <JobList jobs={t.education} />
       </section>
 
-      <section className="section" aria-labelledby="games-h">
-        <h2 id="games-h" className="section-title">
-          {t.gamesHeading}
-        </h2>
-        <ul className="plain-list">
-          {t.games.map((g) => (
-            <li key={g.lead}>
-              <strong>{g.lead}</strong> {g.text}
-            </li>
-          ))}
-          <li>
-            <strong>{t.jams.lead}</strong> {t.jams.items.join('; ')}
-          </li>
-        </ul>
-      </section>
-
       <section className="section" aria-labelledby="skills-h">
         <h2 id="skills-h" className="section-title">
           {t.skillsHeading}
@@ -526,6 +533,8 @@ function About({ lang }: { lang: Lang }) {
         <h1>{t.title}</h1>
       </header>
       <div className="about-grid">
+        {/* Same photo as the CVs (public/photo/viktor.jpg). */}
+        <img className="about-photo" src={asset('photo/viktor.jpg')} alt="Viktor Andersson" width={480} height={480} />
         <div className="prose">
           {t.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
