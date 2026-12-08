@@ -89,7 +89,6 @@ export type Content = {
   contact: {
     title: string
     text: string
-    emailPending: string
     linksHeading: string
   }
   footer: string
@@ -118,6 +117,8 @@ const shots = {
   fireflies: 'projects/fireflies.webp',
   baskets: 'projects/baskets.webp',
 }
+/** Job-hunting address until the own domain is set up. */
+export const email = 'viktorandersson.jobb@gmail.com'
 export const externalLinks = [
   { label: 'GitHub', href: links.github },
   { label: 'itch.io', href: links.itch },
@@ -379,7 +380,7 @@ export const content: Record<Lang, Content> = {
         'Jag kom in i IT-branschen tidigt. Redan 2015, medan jag fortfarande gick på gymnasiet, började jag som praktikant på Chalmers. Sedan blev det flera år som IT-konsult hos bland andra Volvo, SKF, Göteborgs Stad och Västra Götalandsregionen, och senare som IT-specialist på Infracom. Redan 2017–2019 byggde jag dessutom webbplatser i WordPress på fritiden – mitt första steg mot att utveckla själv.',
         '2021 ville jag göra utveckling till mitt yrke, så jag sökte mig till Yrgo och pluggade programmering. Under utbildningen satt jag som studentrepresentant i programmets ledningsgrupp, tillsammans med folk från spelbranschen. När jag lyfte att vi studenter saknade kontakt med branschen slutade det med att jag själv arrangerade GBG Game Day, där runt 50 studenter och representanter från Göteborgs spelstudior möttes – det första av flera evenemang jag drivit sedan dess. Jag ledde också ett spelprojekt och gjorde min praktik som gästforskare på RISE. Sedan dess har jag byggt bland annat en marknadsplats för Web3, frontend till en investeringsplattform och flera webbappar från grunden i TypeScript.',
         'AI är en självklar del av hur jag jobbar, ungefär som när en snickare tar skruvdragaren i stället för handverktygen. Men det är fortfarande jag som bestämmer vad som ska byggas och jag som ansvarar för resultatet.',
-        'Teknik är inte bara mitt jobb utan också det jag helst håller på med på fritiden. Jag bygger egna webbappar, testar nya AI-verktyg och har arrangerat game jams för Göteborgs spelutvecklare. Samtidigt behöver jag naturen för att ladda om. Under 2024 och 2025 bodde jag i husbil och vandrade runt i Sverige, med datorn alltid med mig, och i år har jag jobbat på distans från Vietnam. Nu är jag tillbaka i Göteborg och letar efter nästa team att bli en del av.',
+        'Teknik är inte bara mitt jobb utan också det jag helst håller på med på fritiden. Jag bygger egna webbappar, testar nya AI-verktyg och har arrangerat game jams för Göteborgs spelutvecklare. Samtidigt behöver jag naturen för att ladda om. Under 2024 och 2025 bodde jag i husbil och vandrade runt i Sverige, med datorn alltid med mig, och under 2026 har jag jobbat på distans från Vietnam. Nu är jag tillbaka i Göteborg och letar efter nästa team att bli en del av.',
       ],
       facts: [
         { label: 'Bor i', value: 'Göteborg' },
@@ -391,7 +392,6 @@ export const content: Record<Lang, Content> = {
     contact: {
       title: 'Kontakt',
       text: 'Jag söker nytt jobb i Göteborg, inom frontend eller IT. Skicka ett mejl så hör jag av mig inom ett dygn.',
-      emailPending: 'E-postadressen läggs upp inom kort.',
       linksHeading: 'Hitta mig här',
     },
     footer: 'Designad och byggd av Viktor Andersson i Göteborg. Källkoden finns på GitHub.',
@@ -652,7 +652,7 @@ export const content: Record<Lang, Content> = {
         'I got into IT early. Back in 2015, while I was still in high school, I started as an intern at Chalmers. Then came several years as an IT consultant at places like Volvo, SKF, the City of Gothenburg and Västra Götaland Region, and later as an IT specialist at Infracom. From 2017 to 2019 I also built WordPress websites in my spare time – my first step towards building things myself.',
         "In 2021 I wanted to make development my profession, so I went to Yrgo to study programming. During the program I sat on its management board as student representative, alongside people from the game industry. When I raised that we students lacked contact with the industry, I ended up organizing GBG Game Day myself, bringing around 50 students and people from Gothenburg's game studios together – the first of several events I've run since. I also led a game project and did my internship as a guest researcher at RISE. Since then I've built a Web3 marketplace, the frontend for an investment platform and several web apps from scratch in TypeScript.",
         "AI is a natural part of how I work, a bit like a carpenter reaching for the power drill instead of hand tools. But I'm still the one who decides what gets built, and I'm responsible for the result.",
-        "Technology isn't just my job; it's also what I'd rather be doing in my free time. I build my own web apps, try out new AI tools, and have organized game jams for Gothenburg's game developers. At the same time, I need nature to recharge. In 2024 and 2025 I lived in an RV and hiked around Sweden, always with my laptop along, and this year I've been working remotely from Vietnam. Now I'm back in Gothenburg and looking for the next team to join.",
+        "Technology isn't just my job; it's also what I'd rather be doing in my free time. I build my own web apps, try out new AI tools, and have organized game jams for Gothenburg's game developers. At the same time, I need nature to recharge. In 2024 and 2025 I lived in an RV and hiked around Sweden, always with my laptop along, and during 2026 I've been working remotely from Vietnam. Now I'm back in Gothenburg and looking for the next team to join.",
       ],
       facts: [
         { label: 'Based in', value: 'Gothenburg' },
@@ -664,7 +664,6 @@ export const content: Record<Lang, Content> = {
     contact: {
       title: 'Contact',
       text: "I'm looking for a new job in Gothenburg, in frontend or IT. Send me an email and I'll get back to you within a day.",
-      emailPending: 'Email address coming soon.',
       linksHeading: 'Find me here',
     },
     footer: 'Designed and built by Viktor Andersson in Gothenburg. Source code on GitHub.',

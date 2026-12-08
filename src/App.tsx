@@ -1,5 +1,5 @@
 import { createContext, Fragment, useContext, useEffect, useState } from 'react'
-import { content, externalLinks, itchUrl, type Job, type Lang, type Project } from './content'
+import { content, email, externalLinks, itchUrl, type Job, type Lang, type Project } from './content'
 
 type Route = 'home' | 'projects' | 'experience' | 'about' | 'contact'
 const routes: Route[] = ['home', 'projects', 'experience', 'about', 'contact']
@@ -311,20 +311,23 @@ function Home({ lang }: { lang: Lang }) {
 /** A to-scale strip of the career path, 2015 to today. */
 function Path({ lang }: { lang: Lang }) {
   const start = 2015
-  const end = 2027 // right edge = end of 2026
+  // Right edge = today, so the strip never goes stale.
+  const today = new Date()
+  const end = today.getFullYear() + (today.getMonth() + 1) / 12
   const span = end - start
   const pct = (y: number) => `${((y - start) / span) * 100}%`
   const rows =
     lang === 'sv'
       ? [
           { label: 'IT-support och drift', from: 2015, to: 2024.4 },
-          { label: 'Programmering och utveckling', from: 2021, to: 2027 },
+          { label: 'Programmering och utveckling', from: 2021, to: end },
         ]
       : [
           { label: 'IT support and operations', from: 2015, to: 2024.4 },
-          { label: 'Programming and development', from: 2021, to: 2027 },
+          { label: 'Programming and development', from: 2021, to: end },
         ]
-  const ticks = [2015, 2017, 2019, 2021, 2023, 2025]
+  // Every other year, stopping before the ticks would crowd the 'Now' label.
+  const ticks = Array.from({ length: Math.floor((end - 1.5 - start) / 2) + 1 }, (_, i) => start + i * 2)
   return (
     <figure className="path" aria-label={lang === 'sv' ? 'Min väg från IT till utveckling, 2015 till idag' : 'My path from IT to development, 2015 to today'}>
       {rows.map((r, i) => (
@@ -561,7 +564,12 @@ function Contact({ lang }: { lang: Lang }) {
         <h1>{t.title}</h1>
         <p className="lede">{t.text}</p>
       </header>
-      <p className="email-pending">{t.emailPending}</p>
+      <p className="contact-email">
+        <a href={`mailto:${email}`}>
+          {email.split('@')[0]}@<wbr />
+          {email.split('@')[1]}
+        </a>
+      </p>
       <section className="section" aria-labelledby="links-h">
         <h2 id="links-h" className="section-title">
           {t.linksHeading}

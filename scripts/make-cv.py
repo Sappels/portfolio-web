@@ -1,6 +1,6 @@
 """Render dist/cv.html into A4 PDFs: frontend and IT versions, Swedish and English, in public/cv/.
 
-Run `npm run build` first. Needs `pip install playwright pypdf` and `python -m playwright install chromium`.
+Run `npm run build:cv` first. Needs `pip install playwright pypdf` and `python -m playwright install chromium`.
 Fails if any CV is not exactly 2 pages.
 """
 import pathlib, subprocess, sys, time
@@ -13,7 +13,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 dist = root / 'dist'
 out = root / 'public' / 'cv'
 if not (dist / 'cv.html').exists():
-    sys.exit('dist/cv.html not found – run `npm run build` first.')
+    sys.exit('dist/cv.html not found – run `npm run build:cv` first.')
 out.mkdir(parents=True, exist_ok=True)
 
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', str(dist)],

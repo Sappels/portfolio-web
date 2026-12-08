@@ -28,7 +28,7 @@ python -m playwright install chromium
 Then:
 
 ```bash
-npm run build
+npm run build:cv               # also builds cv.html, which is never deployed
 python scripts/make-cv.py   # fails if any CV isn't exactly 2 pages
 ```
 
