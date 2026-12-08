@@ -162,7 +162,7 @@ export const content: Record<Lang, Content> = {
     home: {
       location: 'Göteborg',
       status: 'Tillgänglig direkt',
-      title: 'Frontendutvecklare med IT i ryggen sedan 2015',
+      title: 'Frontendutvecklare\nmed IT i ryggen\nsedan 2015',
       intro:
         'Jag heter Viktor och bygger webbtjänster från idé till lansering. Innan jag började utveckla jobbade jag i många år med IT-support och drift, bland annat på Chalmers, Volvo, SKF och Göteborgs Stad. Därför vet jag hur det ser ut när ett system väl är i drift och möter riktiga användare.',
       primaryCta: 'Se mina projekt',
@@ -396,7 +396,7 @@ export const content: Record<Lang, Content> = {
         description: 'IT-specialist med erfarenhet av support och drift sedan 2015, och utbildad utvecklare.',
       },
       home: {
-        title: 'IT-specialist sedan 2015, med utvecklarbakgrund',
+        title: 'IT-specialist sedan 2015\nmed utvecklarbakgrund',
         intro:
           'Jag heter Viktor och har erfarenhet av IT-support och drift sedan 2015, bland annat på Chalmers, Volvo, SKF, Göteborgs Stad och Västra Götalandsregionen. Jag har hanterat konton, behörigheter och licenser i Active Directory, Entra ID, Intune och Microsoft 365, och haft huvudansvaret för IT:n på en kommuns skolor. Dessutom är jag utbildad utvecklare, så jag förstår hur systemen hänger ihop.',
         primaryCta: 'Se min erfarenhet',
@@ -432,7 +432,7 @@ export const content: Record<Lang, Content> = {
     home: {
       location: 'Gothenburg',
       status: 'Available now',
-      title: 'Frontend developer with IT experience since 2015',
+      title: 'Frontend developer with\nIT experience\nsince 2015',
       intro:
         "I'm Viktor, and I build web services from idea to launch. Before I started developing, I spent years in IT support and operations at places like Chalmers, Volvo, SKF and the City of Gothenburg. So I know what a system looks like once it's live and meets real users.",
       primaryCta: 'See my projects',
@@ -667,7 +667,7 @@ export const content: Record<Lang, Content> = {
         description: 'IT specialist with support and operations experience since 2015, and a trained developer.',
       },
       home: {
-        title: 'IT specialist since 2015, with a developer background',
+        title: 'IT specialist since 2015,\nwith a developer\nbackground',
         intro:
           "I'm Viktor, an IT specialist with experience in support and operations since 2015, at places like Chalmers, Volvo, SKF, the City of Gothenburg and Västra Götaland Region. I've managed accounts, permissions and licenses in Active Directory, Entra ID, Intune and Microsoft 365, and had the main responsibility for IT across a municipality's schools. I'm also a trained developer, so I understand how the systems fit together.",
         primaryCta: 'See my experience',

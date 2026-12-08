@@ -359,9 +359,12 @@ main:focus {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1;
-  max-width: 14ch;
   margin-bottom: 1.75rem;
   text-wrap: balance;
+}
+/* Each line of the headline on its own row: long, medium, short (line breaks in content.ts). */
+.hero h1 .h1-line {
+  display: block;
 }
 
 /* Career path strip */
@@ -810,7 +813,9 @@ main:focus {
 /* Small screens: long Swedish compounds and the path labels need room. */
 @media (max-width: 560px) {
   .hero h1 {
-    font-size: clamp(1.85rem, 8.6vw, 2.5rem);
+    /* The second value keeps the widest headline line (about 11.6em) on one row,
+       so the long–medium–short staircase survives on narrow phones. */
+    font-size: min(clamp(1.85rem, 8.6vw, 2.5rem), calc((100vw - 2 * var(--gutter)) / 11.6));
     letter-spacing: -0.03em;
   }
   .path-row {

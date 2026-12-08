@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, Fragment, useContext, useEffect, useState } from 'react'
 import { content, externalLinks, type Job, type Lang, type Project } from './content'
 
 type Route = 'home' | 'projects' | 'experience' | 'about' | 'contact'
@@ -246,7 +246,15 @@ function Home({ lang }: { lang: Lang }) {
             {t.home.status}
           </span>
         </p>
-        <h1>{home.title}</h1>
+        <h1>
+          {/* Fixed line breaks in content.ts give the long, medium, short staircase. */}
+          {home.title.split('\n').map((line, i) => (
+            <Fragment key={line}>
+              {i > 0 && ' '}
+              <span className="h1-line">{line}</span>
+            </Fragment>
+          ))}
+        </h1>
         <p className="lede">{home.intro}</p>
         <div className="actions">
           <a className="button button-primary" href={it ? '#experience' : '#projects'}>
