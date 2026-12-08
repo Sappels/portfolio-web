@@ -286,10 +286,10 @@ export const content: Record<Lang, Content> = {
         },
         {
           years: '2023–2024',
-          org: 'Infracom',
+          org: 'Infracom Managed Services',
           title: 'IT-specialist',
           points: [
-            { text: 'Ansvarade för drift och support av IT-miljön hos allt från stora företag till advokatbyråer och små butiker' },
+            { text: 'Drift och support av IT-miljön för bolagets omkring 3 000 kunder – från stora företag till advokatbyråer och små butiker' },
             { text: 'Satte upp systemen, höll dem igång och löste problemen när något gick sönder' },
           ],
         },
@@ -561,10 +561,10 @@ export const content: Record<Lang, Content> = {
         },
         {
           years: '2023–2024',
-          org: 'Infracom',
+          org: 'Infracom Managed Services',
           title: 'IT Specialist',
           points: [
-            { text: 'Managed and supported the IT environments of clients ranging from large enterprises to law firms and small shops' },
+            { text: "Operations and support of IT environments for the company's roughly 3,000 clients – from large enterprises to law firms and small shops" },
             { text: 'Set the systems up, kept them running and fixed things when something broke' },
           ],
         },

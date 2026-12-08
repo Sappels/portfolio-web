@@ -34,11 +34,11 @@ Cloudflare Pages, connected to `Sappels/portfolio-web`. Build `npm run build`, o
 Clean and minimal. Font: Schibsted Grotesk (bundled via @fontsource). Palette: cool paper `#f2f5f4`, harbour navy ink `#16232e`, Gothenburg tram blue accent `#1d5fb8`, plus a dark theme. A to-scale career strip on the start page (IT 2015–2024, development 2021–now). Responsive down to 320px, 44px touch targets on phones, reduced motion respected. Keep it this way unless asked.
 
 ## Settled facts (already in content.ts)
-- Work: Brila Finance (formerly TrueFi DAO) 2025– · Game Dev GBG founding board member 2024 · Infracom IT-specialist 2023–2024 · RISE gästforskare (praktik inom FoU) 2022–2023 · Nexer IT-konsult 2020–2023 (study leave 2021–2023; Soltak AB 2023, Göteborgs Stad 2nd line, VGR 1st line) · Modis at Volvo AB 2020 · Experis at SKF HQ Gothenburg 2017–2019 · own WordPress sites 2017–2019 · Chalmers system administrator 2015–2017.
+- Work: Brila Finance (formerly TrueFi DAO) 2025– · Game Dev GBG founding board member 2024 · Infracom Managed Services (part of Infracom Group) IT-specialist 2023–2024 – full name in the job entry, short "Infracom" in running text · RISE gästforskare (praktik inom FoU) 2022–2023 · Nexer IT-konsult 2020–2023 (study leave 2021–2023; Soltak AB 2023, Göteborgs Stad 2nd line, VGR 1st line) · Modis at Volvo AB 2020 · Experis at SKF HQ Gothenburg 2017–2019 · own WordPress sites 2017–2019 · Chalmers system administrator 2015–2017.
 - Education: Yrgo Game Creator Programmer 2021–2023 (student representative on the programme board with game-industry reps; raised the lack of industry contact, then hosted GBG Game Day 2022 himself, ~50 attendees); Thoren Innovation School 2016.
 - Lead project: Hard Water Report (hardwaterreport.com), built solo, 8 states now, goal all 50 within a year.
 - IT tools: AD, Entra ID, Intune, M365 admin, ServiceNow, Remote Desktop. Driver's licence B.
-- Org-size sources: Volvo Group ~50,000 white-collar (Q3 2026 report: 52,350); Göteborgs Stad 44,362 employees (2025, SKR/Kolada); VGR 49,727 positions (Nov 2024, SKR); Chalmers 3,388 employees (2025).
+- Org-size sources: Volvo Group ~50,000 white-collar (Q3 2026 report: 52,350); Göteborgs Stad 44,362 employees (2025, SKR/Kolada); VGR 49,727 positions (Nov 2024, SKR); Chalmers 3,388 employees (2025); Infracom Managed Services ~3,000 customers while Viktor worked there (his own figure).
 
 ## Still unconfirmed
 - Whether "Tidsvåg 2023" and "Tidernas Göteborg 2023" are the same event.
