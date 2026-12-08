@@ -32,6 +32,18 @@ header {
   padding-bottom: 4mm;
   border-bottom: 2.2pt solid var(--accent);
   margin-bottom: 4.5mm;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 6mm;
+}
+/* Same height as the name, title and contact lines, so the header doesn't grow. */
+.photo {
+  width: 23mm;
+  height: 23mm;
+  object-fit: cover;
+  border-radius: 2.5mm;
+  display: block;
 }
 h1 {
   font-size: 25pt;

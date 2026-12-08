@@ -91,16 +91,20 @@ function CV() {
   return (
     <article className="cv">
       <header>
-        <h1>Viktor Andersson</h1>
-        <p className="title">{isIT ? cv.itTitle : cv.title}</p>
-        <p className="contact">
-          <span>{cv.location}</span>
-          <span>{cv.phone}</span>
-          <span>github.com/sappels</span>
-          <span>
-            {cv.licence.group} {cv.licence.items}
-          </span>
-        </p>
+        <div>
+          <h1>Viktor Andersson</h1>
+          <p className="title">{isIT ? cv.itTitle : cv.title}</p>
+          <p className="contact">
+            <span>{cv.location}</span>
+            <span>{cv.phone}</span>
+            <span>github.com/sappels</span>
+            <span>
+              {cv.licence.group} {cv.licence.items}
+            </span>
+          </p>
+        </div>
+        {/* Replace public/photo/viktor.jpg to change the photo (square, head and shoulders). */}
+        <img className="photo" src="photo/viktor.jpg" alt="Viktor Andersson" />
       </header>
 
       <section>
