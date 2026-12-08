@@ -670,7 +670,7 @@ export const cvText: Record<Lang, {
     footer: 'Fler projekt på github.com/sappels.',
     itTitle: 'IT-specialist',
     itProfile:
-      'IT-specialist med erfarenhet av support och drift sedan 2015, hos bland andra Chalmers, Volvo, SKF, Göteborgs Stad, Västra Götalandsregionen och Infracom. Jag har jobbat i både första och andra linjen med användarkonton, behörigheter och licenser i Active Directory, Entra ID, Intune och Microsoft 365, och har haft eget ansvar för IT:n på en kommuns skolor. Jag är dessutom utbildad utvecklare och bygger egna webbtjänster, så jag förstår hur systemen hänger ihop och kan prata med både användare och utvecklare. Nu söker jag en roll inom IT i Göteborg, med start direkt.',
+      'IT-specialist med erfarenhet av support och drift sedan 2015, hos bland andra Chalmers, Volvo, SKF, Göteborgs Stad, Västra Götalandsregionen och Infracom. Jag har jobbat i både första och andra linjen med användarkonton, behörigheter och licenser i Active Directory, Entra ID, Intune och Microsoft 365, och har haft huvudansvaret för IT:n på en kommuns skolor. Jag är dessutom utbildad utvecklare och bygger egna webbtjänster, så jag förstår hur systemen hänger ihop och kan prata med både användare och utvecklare. Nu söker jag en roll inom IT i Göteborg, med start direkt.',
     licence: { group: 'Körkort', items: 'B' },
     references: 'Referenser lämnas på begäran.',
   },
@@ -693,7 +693,7 @@ export const cvText: Record<Lang, {
     footer: 'More projects on github.com/sappels.',
     itTitle: 'IT Specialist',
     itProfile:
-      "IT specialist with experience in support and operations since 2015, at Chalmers, Volvo, SKF, the City of Gothenburg, Västra Götaland Region and Infracom, among others. I've worked in both first- and second-line support with user accounts, permissions and licenses in Active Directory, Entra ID, Intune and Microsoft 365, and I've been solely responsible for IT across a municipality's schools. I'm also a trained developer who builds web services, so I understand how systems fit together and can talk to both users and developers. I'm now looking for an IT role in Gothenburg, available immediately.",
+      "IT specialist with experience in support and operations since 2015, at Chalmers, Volvo, SKF, the City of Gothenburg, Västra Götaland Region and Infracom, among others. I've worked in both first- and second-line support with user accounts, permissions and licenses in Active Directory, Entra ID, Intune and Microsoft 365, and I've had the main responsibility for IT across a municipality's schools. I'm also a trained developer who builds web services, so I understand how systems fit together and can talk to both users and developers. I'm now looking for an IT role in Gothenburg, available immediately.",
     licence: { group: "Driver's licence", items: 'B' },
     references: 'References available on request.',
   },
