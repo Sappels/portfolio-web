@@ -10,6 +10,8 @@ export type Project = {
   description: string
   stack: string[]
   link?: { label: string; href: string }
+  /** Screenshot of the landing page, in public/projects/ (made by scripts/screenshots.py) */
+  image?: string
 }
 
 export type SideProject = {
@@ -98,6 +100,11 @@ const links = {
   baskets: 'https://baskets-web.vercel.app/explore.html',
   hardwater: 'https://hardwaterreport.com/',
 }
+const shots = {
+  hardwater: 'projects/hardwaterreport.webp',
+  fireflies: 'projects/fireflies.webp',
+  baskets: 'projects/baskets.webp',
+}
 export const externalLinks = [
   { label: 'GitHub', href: links.github },
   { label: 'itch.io', href: links.itch },
@@ -179,6 +186,7 @@ export const content: Record<Lang, Content> = {
             'En datasajt som visar hur hårt vattnet är i över 500 countyn och 120 städer i USA, och vad man kan göra åt det. I dag täcker den 8 delstater, och målet är att nå alla 50 under det kommande året. Jag byggde en pipeline i Python som gör om över 110 000 offentliga brunnsprover från federala och delstatliga databaser till fler än 650 genererade sidor, var och en med egna kartor och diagram. Varje siffra går att spåra till sin källa, och där datan inte räcker säger sajten det i stället för att gissa.',
           stack: hardwaterStack,
           link: { label: 'hardwaterreport.com', href: links.hardwater },
+          image: shots.hardwater,
         },
         {
           name: 'FireFlies',
@@ -187,6 +195,7 @@ export const content: Record<Lang, Content> = {
             'En marknadsplats där man köper och säljer veNFT:er, alltså låsta governance-positioner som ger rösträtt i olika kryptoprotokoll. Jag byggde den som sidoprojekt tillsammans med en affärspartner, och den är lanserad. Jag tog hand om frontend och design och formade hur produkten skulle fungera, medan min partner byggde backend och smarta kontrakt.',
           stack: fireflyStack,
           link: { label: 'fireflies.market', href: links.fireflies },
+          image: shots.fireflies,
         },
         {
           name: 'Baskets',
@@ -195,6 +204,7 @@ export const content: Record<Lang, Content> = {
             'Frontend till en investeringsplattform på blockkedjan, där användare kan utforska, filtrera och jämföra korgar av tokeniserade tillgångar och koppla in sin plånbok. En startup handplockade mig för uppdraget i utbyte mot en ägarandel, men grundaren valde att pausa projektet innan lansering. Byggd helt utan ramverk.',
           stack: basketsStack,
           link: { label: 'baskets-web.vercel.app', href: links.baskets },
+          image: shots.baskets,
         },
       ],
       privateNote:
@@ -428,6 +438,7 @@ export const content: Record<Lang, Content> = {
             "A data site that shows how hard the water is in over 500 US counties and 120 cities, and what to do about it. It currently covers 8 states, with the goal of reaching all 50 over the coming year. I built a Python pipeline that turns more than 110,000 public well tests from federal and state databases into over 650 generated pages, each with its own maps and charts. Every number traces back to its source, and where the data isn't good enough, the site says so instead of guessing.",
           stack: hardwaterStack,
           link: { label: 'hardwaterreport.com', href: links.hardwater },
+          image: shots.hardwater,
         },
         {
           name: 'FireFlies',
@@ -436,6 +447,7 @@ export const content: Record<Lang, Content> = {
             'A marketplace for buying and selling veNFTs – locked governance positions that carry voting rights in crypto protocols. I built it as a side project with a business partner, and it has launched. I handled the frontend and design and shaped how the product works, while my partner built the backend and smart contracts.',
           stack: fireflyStack,
           link: { label: 'fireflies.market', href: links.fireflies },
+          image: shots.fireflies,
         },
         {
           name: 'Baskets',
@@ -444,6 +456,7 @@ export const content: Record<Lang, Content> = {
             'The frontend for an onchain investment platform where users browse, filter and compare baskets of tokenized assets and connect their wallet. A startup picked me for the job in exchange for equity, but the founder paused the project before launch. Built entirely without a framework.',
           stack: basketsStack,
           link: { label: 'baskets-web.vercel.app', href: links.baskets },
+          image: shots.baskets,
         },
       ],
       privateNote:

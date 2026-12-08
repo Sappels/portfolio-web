@@ -512,6 +512,51 @@ main:focus {
   font-weight: 600;
 }
 
+/* Card with a screenshot: text on the left, image under the link on the right. */
+.project.has-shot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 32%, 21rem);
+  grid-template-areas:
+    'head  head'
+    'text  shot'
+    'stack shot';
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.has-shot .project-head { grid-area: head; }
+.has-shot .project-text { grid-area: text; }
+.has-shot .project-stack { grid-area: stack; }
+.has-shot .project-shot { grid-area: shot; align-self: start; margin-top: 0.4rem; }
+.project-shot {
+  display: block;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+.project-shot:hover {
+  border-color: var(--accent);
+}
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+@media (max-width: 720px) {
+  .project.has-shot {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'text' 'shot' 'stack';
+    grid-template-rows: auto;
+  }
+  .has-shot .project-shot { margin-top: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-shot { transition: none; }
+}
+
 .side-grid {
   list-style: none;
   margin: 0;

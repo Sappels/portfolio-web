@@ -23,6 +23,7 @@ Personal portfolio + CV for Viktor Andersson, Gothenburg, Sweden. He is job hunt
 - CVs: `cv.html` + `src/cv.tsx` + `src/cv.css` render a print layout. CV-only text is `cvText` in `content.ts`. Hash `#sv`, `#en`, `#sv-it`, `#en-it` picks the version. The IT version uses `cvText.itTitle/itProfile`, leads with IT skills and shows only the first 2 projects.
 - `scripts/make-cv.py` builds four A4 PDFs into `public/cv/`: `Viktor_Andersson_CV_{Frontend,IT}_{SV,EN}.pdf`, and fails if any isn't exactly 2 pages. Run `npm run build` first; commit the regenerated PDFs.
 - **Every CV must stay at exactly 2 pages.** If something spills, cut words – never shrink fonts below current sizes or tighten margins.
+- Project screenshots: `scripts/screenshots.py` captures the landing pages (1440×900, saved as 960px WebP) into `public/projects/`; a project's `image` field in `content.ts` points to one. Shown only on the Projekt page, not the compact rows on the start page. Look at every capture before committing.
 - The site offers only the Frontend CV for download (in the current language). The IT CV is for Viktor to attach to IT applications.
 
 ## Deploy

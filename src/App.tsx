@@ -255,8 +255,15 @@ function Path({ lang }: { lang: Lang }) {
 
 function ProjectRow({ project, lang, compact }: { project: Project; lang: Lang; compact?: boolean }) {
   const t = content[lang]
+  const shot = !compact && project.image
   return (
-    <article className="project">
+    <article className={shot ? 'project has-shot' : 'project'}>
+      {shot && (
+        // Mouse shortcut only: the text link above is the accessible way to the site.
+        <a className="project-shot" href={project.link?.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+          <img src={shot} alt="" width={960} height={600} loading="lazy" decoding="async" />
+        </a>
+      )}
       <div className="project-head">
         <h3>{project.name}</h3>
         {project.link && (
@@ -266,8 +273,10 @@ function ProjectRow({ project, lang, compact }: { project: Project; lang: Lang; 
           </a>
         )}
       </div>
-      <p className="project-role">{project.role}</p>
-      <p className="project-desc">{project.description}</p>
+      <div className="project-text">
+        <p className="project-role">{project.role}</p>
+        <p className="project-desc">{project.description}</p>
+      </div>
       {!compact && (
         <p className="project-stack">
           <span className="label">{t.ui.stack}:</span> {project.stack.join(', ')}
