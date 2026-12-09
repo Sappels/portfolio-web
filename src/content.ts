@@ -357,7 +357,7 @@ export const content: Record<Lang, Content> = {
         {
           years: '2016',
           org: 'Thoren Innovation School, Göteborg',
-          title: 'Gymnasieexamen, el och energi med inriktning datorteknik',
+          title: 'Gymnasieexamen, El- och energiprogrammet, inriktning dator- och kommunikationsteknik',
           points: [],
         },
       ],
@@ -629,7 +629,7 @@ export const content: Record<Lang, Content> = {
         {
           years: '2016',
           org: 'Thoren Innovation School, Gothenburg',
-          title: 'High school diploma, Electricity and Energy, Computer Technology',
+          title: 'High school diploma, Electricity and Energy Programme, Computer and Communication Technology',
           points: [],
         },
       ],

@@ -10,7 +10,7 @@ Personal portfolio + CV for Viktor Andersson, Gothenburg, Sweden. He is job hunt
 ## Hard rules for content
 - **Swedish first.** Write Swedish natively, then adapt English from it. Never translate English word-for-word into Swedish – stiff, translated Swedish has been rejected before.
 - **Honest wording.** No "full stack" title. Organisation sizes describe the organisation ("support för regionens omkring 50 000 medarbetare"), never inflated per-person claims. On FireFlies Viktor did frontend/design/product; his partner did backend/contracts.
-- **Whole years only** in the work history. Never mention the time abroad in England (2017, 2019) – years are written so there are no visible gaps.
+- **Whole years only** in the work history. Never mention the time abroad in England (2017, 2019) – years are written so there are no visible gaps. The England jobs (Cordant People, Domino's) stay on LinkedIn only – never on the site or CVs.
 - **Brila Finance** is "deltid, på distans" (part-time, remote). Don't call the duties "light".
 - **AI framing:** open and positive, never "AI does it for me". The carpenter-with-a-power-drill line is Viktor's.
 - Games are a strength, not the headline. Don't make the 2026 browser games playable on the site.
@@ -38,11 +38,10 @@ Clean and minimal. Font: Schibsted Grotesk (bundled via @fontsource). Palette: c
 - Education: Yrgo Game Creator Programmer 2021–2023 (student representative on the programme board with game-industry reps; raised the lack of industry contact, then hosted GBG Game Day 2022 himself, ~50 attendees); Thoren Innovation School 2016.
 - Lead project: Hard Water Report (hardwaterreport.com), built solo, 8 states now, goal all 50 within a year.
 - "Tidsvåg 2023" (event Viktor co-organised as guest organiser) and "Tidernas Göteborg 2023" (the jam where Mordiska Mickes Minnespalats was made) are two different events.
+- Thoren programme: El- och energiprogrammet, inriktning dator- och kommunikationsteknik (2013–2016).
+- LinkedIn: Viktor only wants the work history kept up to date there – no projects section.
 - IT tools: AD, Entra ID, Intune, M365 admin, ServiceNow, Remote Desktop. Driver's licence B.
 - Org-size sources: Volvo Group ~50,000 white-collar (Q3 2026 report: 52,350); Göteborgs Stad 44,362 employees (2025, SKR/Kolada); VGR 49,727 positions (Nov 2024, SKR); Chalmers 3,388 employees (2025); Infracom Managed Services ~3,000 customers while Viktor worked there (his own figure).
-
-## Still unconfirmed
-- Exact name of the Thoren programme ("el och energi med inriktning datorteknik" is a guess).
 
 ## Working style
 Viktor writes in English, but Swedish carries more weight on the site. Keep replies short and concrete, ask before big changes, and say plainly when something he wants would hurt his chances.
