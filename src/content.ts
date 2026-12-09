@@ -530,7 +530,7 @@ export const content: Record<Lang, Content> = {
       ],
       jams: {
         lead: 'Game jams',
-        items: jamItemsSv.map((s) => s.replace('Tidernas Göteborg 2023', 'Gothenburg Through the Ages 2023')),
+        items: jamItemsSv,
       },
       gamesLink: 'The games are on itch.io',
     },

@@ -37,11 +37,11 @@ Clean and minimal. Font: Schibsted Grotesk (bundled via @fontsource). Palette: c
 - Work: Brila Finance (formerly TrueFi DAO) 2025– · Game Dev GBG founding board member 2024 · Infracom Managed Services (part of Infracom Group) IT-specialist 2023–2024 – full name in the job entry, short "Infracom" in running text · RISE gästforskare (praktik inom FoU) 2022–2023 · Nexer IT-konsult 2020–2023 (study leave 2021–2023; Soltak AB 2023, Göteborgs Stad 2nd line, VGR 1st line) · Modis at Volvo AB 2020 · Experis at SKF HQ Gothenburg 2017–2019 · own WordPress sites 2017–2019 · Chalmers system administrator 2015–2017.
 - Education: Yrgo Game Creator Programmer 2021–2023 (student representative on the programme board with game-industry reps; raised the lack of industry contact, then hosted GBG Game Day 2022 himself, ~50 attendees); Thoren Innovation School 2016.
 - Lead project: Hard Water Report (hardwaterreport.com), built solo, 8 states now, goal all 50 within a year.
+- "Tidsvåg 2023" (event Viktor co-organised as guest organiser) and "Tidernas Göteborg 2023" (the jam where Mordiska Mickes Minnespalats was made) are two different events.
 - IT tools: AD, Entra ID, Intune, M365 admin, ServiceNow, Remote Desktop. Driver's licence B.
 - Org-size sources: Volvo Group ~50,000 white-collar (Q3 2026 report: 52,350); Göteborgs Stad 44,362 employees (2025, SKR/Kolada); VGR 49,727 positions (Nov 2024, SKR); Chalmers 3,388 employees (2025); Infracom Managed Services ~3,000 customers while Viktor worked there (his own figure).
 
 ## Still unconfirmed
-- Whether "Tidsvåg 2023" and "Tidernas Göteborg 2023" are the same event.
 - Exact name of the Thoren programme ("el och energi med inriktning datorteknik" is a guess).
 
 ## Working style
