@@ -710,7 +710,7 @@ export const cvText: Record<Lang, {
     phone: '+46 73 535 71 21',
     profileHeading: 'Profil',
     profile:
-      'Frontendutvecklare med IT-bakgrund sedan 2015. Jag bygger webbtjänster i React, TypeScript och JavaScript, från idé till lansering, och använder AI-verktyg som Claude och Codex dagligen i arbetet. Efter många år inom IT-support och drift hos bland andra Chalmers, Volvo, SKF och Göteborgs Stad vet jag vad som händer när ett system möter riktiga användare. Som community manager har jag dessutom varit länken mellan utvecklare och investerare. Nu söker jag en roll inom frontend eller IT i Göteborg, med start direkt.',
+      'Frontendutvecklare med IT-bakgrund sedan 2015. Jag bygger webbtjänster i React, TypeScript och JavaScript, från idé till lansering, och använder AI-verktyg som Claude och Codex dagligen. Efter många år inom IT-support och drift hos bland andra Chalmers, Volvo, SKF och Göteborgs Stad vet jag vad som händer när ett system möter riktiga användare. Som community manager har jag dessutom varit länken mellan utvecklare och investerare. Nu söker jag en roll inom frontend eller IT i Göteborg, med start direkt.',
     projectsHeading: 'Utvalda projekt',
     projects: [
       { lead: 'Hard Water Report (hardwaterreport.com)', text: 'Datasajt som gör om över 110 000 offentliga brunnsprover till fler än 650 genererade sidor med kartor och diagram, i dag 8 delstater med mål att täcka alla 50. Byggd på egen hand med Python-pipeline och egen statisk sajtgenerator.' },

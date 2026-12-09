@@ -3,7 +3,7 @@
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/schibsted-grotesk'
 import './cv.css'
-import { content, cvText, type Job, type Lang } from './content'
+import { content, cvText, email, type Job, type Lang } from './content'
 
 const [langPart, variantPart] = window.location.hash.replace('#', '').split('-')
 const lang: Lang = langPart === 'en' ? 'en' : 'sv'
@@ -97,6 +97,7 @@ function CV() {
           <p className="contact">
             <span>{cv.location}</span>
             <span>{cv.phone}</span>
+            <span>{email}</span>
             <span>github.com/sappels</span>
             <span>
               {cv.licence.group} {cv.licence.items}
