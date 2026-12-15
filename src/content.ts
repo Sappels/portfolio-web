@@ -107,6 +107,7 @@ export type Content = {
 
 const links = {
   github: 'https://github.com/sappels',
+  linkedin: 'https://www.linkedin.com/in/viktor-andersson-33935b104/',
   itch: 'https://sappels.itch.io/',
   fireflies: 'https://fireflies.market/',
   baskets: 'https://baskets-web.vercel.app/explore.html',
@@ -117,9 +118,10 @@ const shots = {
   fireflies: 'projects/fireflies.webp',
   baskets: 'projects/baskets.webp',
 }
-/** Job-hunting address until the own domain is set up. */
+/** Job-hunting address. */
 export const email = 'viktorandersson.jobb@gmail.com'
 export const externalLinks = [
+  { label: 'LinkedIn', href: links.linkedin },
   { label: 'GitHub', href: links.github },
   { label: 'itch.io', href: links.itch },
 ]

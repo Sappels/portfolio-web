@@ -28,7 +28,7 @@ Personal portfolio + CV for Viktor Andersson, Gothenburg, Sweden. He is job hunt
 - The Frontend version offers the Frontend CV for download and the IT version offers the IT CV (in the current language). Viktor also attaches the IT CV to IT applications.
 
 ## Deploy
-Cloudflare Pages, connected to `Sappels/portfolio-web`. Build `npm run build`, output `dist`, env `NODE_VERSION=22`, framework preset None. Every push to `main` deploys. Live at https://portfolio-web-6ln.pages.dev/ (custom domain coming).
+Cloudflare Pages, connected to `Sappels/portfolio-web`. Build `npm run build`, output `dist`, env `NODE_VERSION=22`, framework preset None. Every push to `main` deploys. Live at https://viktorandersson.dev/ (also www; the old portfolio-web-6ln.pages.dev address still works, so links in sent applications keep working). Canonical and og:url in `index.html` and `it/index.html` point to the domain.
 
 ## Design
 Clean and minimal. Font: Schibsted Grotesk (bundled via @fontsource). Palette: cool paper `#f2f5f4`, harbour navy ink `#16232e`, Gothenburg tram blue accent `#1d5fb8`, plus a dark theme. A to-scale career strip on the start page (IT 2015–2024, development 2021–now). Responsive down to 320px, 44px touch targets on phones, reduced motion respected. Keep it this way unless asked.
