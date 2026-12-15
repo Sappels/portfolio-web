@@ -98,6 +98,7 @@ function CV() {
             <span>{cv.location}</span>
             <span>{cv.phone}</span>
             <span>{email}</span>
+            <span>{isIT ? 'viktorandersson.dev/it' : 'viktorandersson.dev'}</span>
             <span>github.com/sappels</span>
             <span>
               {cv.licence.group} {cv.licence.items}
